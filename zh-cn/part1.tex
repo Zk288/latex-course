@@ -7,7 +7,7 @@
 
 \input{preamble.tex}
 
-\subtitle{第一节：基本操作}
+\subtitle{第一部分：基础}
 
 \begin{document}
 
@@ -21,66 +21,55 @@
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
-\begin{frame}{为何学\LaTeX{}? Why \LaTeX{}?}
+\begin{frame}{为何使用\LaTeX{}？}
 \begin{itemize}
-\item 它的排版美观，结构清晰
+\item 它能生成美观的文档
 \begin{itemize}
-\item 尤其适合数学公式排版
+\item 尤其是数学
 \end{itemize}
 %
-\item 它是科学家自己设计的
+\item 它由科学家创造，为科学家所用
 \begin{itemize}
-\item 具有庞大、活跃的用户群体
+\item 庞大而活跃的社区
 \end{itemize}
 %
-\item 它灵活，强大——各种文档都有对应宏包
+\item 它很强大——你可以扩展它
 \begin{itemize}
-\item 论文，幻灯，表格 \ldots 
-\end{itemize}
-\item 改变你编辑文档的思路
-\begin{itemize}
-\item 非图形界面；文档按模块统一处理 \ldots
+\item 用于论文、演示文稿、电子表格的宏包\ldots
 \end{itemize}
 \end{itemize}
-
-\begin{block}{其他选择？}
-\begin{itemize}
-  \item \texttt{Word}可处理的图像类型有限；\texttt{.doc, .docx}文档需专门软件读取。
-  \item \texttt{HTML}不能二维排版，\texttt{MathJax}基于\LaTeX 设计
-\end{itemize}
-\end{block}
 \end{frame}
 
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
-\begin{frame}[fragile]{工作模式?}
+\begin{frame}[fragile]{它是如何工作的？}
 \begin{itemize}
-\item 用纯文本 \bftt{plain text} 写代码，用命令\cmd{commands}控制排版.
-\item \bftt{latex} 编译器会处理文本，生成排版过的文档。
+\item 你用 \bftt{plain text}（纯文本）编写文档，其中用 \cmd{commands}（命令）描述其结构和含义。
+\item \bftt{latex} 程序处理你的文本和命令，生成排版精美的文档。
 \end{itemize}
 \vskip 2ex
 \begin{center}
 \begin{minted}[frame=single]{latex}
-你是\emph{萍，--凭，}--凭什么打我的儿子？ 
+The rain in Spain falls \emph{mainly} on the plain.
 \end{minted}
 \vskip 2ex
 \tikz\node[single arrow,fill=lime,font=\ttfamily\bfseries,%
   rotate=270,xshift=-1em]{\ \large{latex}\ \ \ };
 \vskip 2ex
-\fbox{你是\emph{萍，——凭，}——凭什么打我的儿子？}
+\fbox{The rain in Spain falls \emph{mainly} on the plain.}
 \end{center}
 \end{frame}
 
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
-\begin{frame}[fragile]{更多例子-列表和图片}
+\begin{frame}[fragile]{更多命令及其输出的例子\ldots}
 \begin{exampletwoup}
 \begin{itemize}
-\item 奶茶
-\item 擂茶
-\item 酥油茶
+\item Tea
+\item Milk
+\item Biscuits
 \end{itemize}
 \end{exampletwoup}
 \vskip 2ex
@@ -102,19 +91,19 @@
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
-\begin{frame}[fragile]{改变编辑文本的思路}
+\begin{frame}[fragile]{调整心态}
 
 \begin{itemize}
-\item 使用命令描述生成方式，而非最终效果。
-\item 按功能区分内容。
-\item 整体考虑排版。
+\item 用命令描述“它是什么”，而不是“它看起来如何”。
+\item 专注于你的内容。
+\item 让 \LaTeX{} 做好它的工作。
 \end{itemize}
 \end{frame}
 
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
-\section{基本操作}
+\section{基础}
 
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
@@ -122,16 +111,396 @@
 \subsection{入门}
 \begin{frame}[fragile]{\insertsubsection}
 \begin{itemize}
-\item 最基本的 \LaTeX{} 文档：
+\item 一个最小的 \LaTeX{} 文档：
 \inputminted[frame=single]{latex}{basics.tex}
-\item 所有命令都由\emph{backslash/反斜线} \keystrokebftt{\bs}开始。
-\item 所有文档开头都是\cmdbs{documentclass} 命令。
-\item 放在花括号里 \keystrokebftt{\{} \keystrokebftt{\}} 的命令 \emph{argument/参数} 告诉 \LaTeX{} 文档的类型：\bftt{article（普通文章）}.
-\item \emph{comment/注释}前用百分号 \keystrokebftt{\%} 标明 --- \LaTeX{}
-会忽略该行余下内容.
+\item 命令以\emph{反斜线} \keystrokebftt{\bs} 开头。
+\item 每个文档都以 \cmdbs{documentclass} 命令开始。
+\item 花括号 \keystrokebftt{\{} \keystrokebftt{\}} 中的\emph{参数}告诉 \LaTeX{} 我们要创建哪种文档：\bftt{article}。
+\item 百分号 \keystrokebftt{\%} 表示\emph{注释}的开始——\LaTeX{}
+会忽略该行余下的内容。
 \end{itemize}
 \end{frame}
 
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\begin{frame}[fragile]{\insertsubsection{} 与 \wllogo}
+\begin{itemize}
+\item Overleaf 是一个用 \LaTeX{} 编写文档的网站。
+\item 它会自动“编译”你的 \LaTeX{} 文档并显示结果。
+\vskip 2em
+\begin{center}
+\fbox{\href{\wlnewdoc{basics.tex}}{%
+点击此处在 \wllogo{} 中打开示例文档}}
+\\[1ex]\scriptsize{}
+为获得最佳效果，请使用 \href{http://www.google.com/chrome}{Google Chrome} 或较新的 \href{http://www.mozilla.org/en-US/firefox/new/}{FireFox}。
+\end{center}
+\vskip 2ex
+\item 在接下来的幻灯片中，请把示例输入到 Overleaf 上的示例文档里试一试。
+\item \textbf{说真的，一定要边学边试！}
+\end{itemize}
+\end{frame}
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\subsection{排版文本}
+\begin{frame}[fragile]{\insertsubsection{}}
+\small
+\begin{itemize}
+\item 在 \cmdbegin{document} 和 \cmdend{document} 之间输入文本。
+\item 大多数情况下，你只需正常输入文本。
+\begin{exampletwouptiny}
+Words are separated by one or more
+spaces.
+
+Paragraphs are separated by one
+or more blank lines.
+\end{exampletwouptiny}
+\item 源文件中的空格在输出中会被压缩。
+\begin{exampletwouptiny}
+The   rain       in Spain
+falls mainly on the plain.
+\end{exampletwouptiny}
+\end{itemize}
+\end{frame}
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\begin{frame}[fragile]{\insertsubsection{}：注意事项}
+\small
+\begin{itemize}
+\item 引号有些讲究：\\
+左侧用反引号 \keystroke{\`{}}，右侧用撇号 \keystroke{\'{}}。
+\begin{exampletwouptiny}
+Single quotes: `text'.
+
+Double quotes: ``text''.
+\end{exampletwouptiny}
+
+\item \LaTeX{} 中一些常见字符有特殊含义：\\[1ex]
+\begin{tabular}{cl}
+\keystrokebftt{\%} & 百分号                    \\
+\keystrokebftt{\#} & 井号（pound / sharp）符号  \\
+\keystrokebftt{\&} & 和号（ampersand）         \\
+\keystrokebftt{\$} & 美元符号                  \\
+\end{tabular}
+\item 如果直接输入这些字符，就会出错。如果想让它们出现在输出中，必须在前面加反斜线对它们进行\emph{转义}。
+\begin{exampletwoup}
+\$\%\&\#!
+\end{exampletwoup}
+\end{itemize}
+\end{frame}
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\begin{frame}[fragile]{处理错误}
+\begin{itemize}
+\item \LaTeX{} 在尝试编译你的文档时可能会困惑。如果发生这种情况，它会报错并停下来，你必须先修复错误，它才会生成任何输出。
+\item 例如，如果把 \cmdbs{emph} 拼写成 \cmdbs{meph}，\LaTeX{} 会报 ``undefined control sequence''（未定义控制序列）错误，因为 ``meph'' 不是它认识的命令之一。
+\end{itemize}
+\begin{block}{错误处理建议}
+\begin{enumerate}
+\item 别慌！错误难免发生。
+\item 一出现就修复它们——如果刚输入的内容引起了错误，就可以从那里开始调试。
+\item 如果有多个错误，从第一个开始——原因甚至可能在它上面。
+\end{enumerate}
+\end{block}
+\end{frame}
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\begin{frame}[fragile]{排版练习 1}
+
+\begin{block}{用 \LaTeX{} 排版以下内容：
+\footnote{\url{http://en.wikipedia.org/wiki/Economy_of_the_United_States}}}
+In March 2006, Congress raised that ceiling an additional \$0.79 trillion to
+\$8.97 trillion, which is approximately 68\% of GDP. As of October 4, 2008, the
+``Emergency Economic Stabilization Act of 2008'' raised the current debt ceiling
+to \$11.3 trillion.
+\end{block}
+\vskip 2ex
+\begin{center}
+\fbox{\href{\wlnewdoc{basics-exercise-1.tex}}{%
+点击此处在 \wllogo{} 中打开该练习}}
+\end{center}
+
+\begin{itemize}
+\item 提示：留意具有特殊含义的字符！
+\item 尝试之后，
+\fbox{\href{\wlnewdoc{basics-exercise-1-solution.tex}}{%
+点击这里查看我的解答}}。
+\end{itemize}
+\end{frame}
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\subsection{数学排版}
+\begin{frame}[fragile]{\insertsubsection{}：美元符号}
+\begin{itemize}
+\item 美元符号 \keystrokebftt{\$} 为什么特殊？我们用它们来标记文本中的数学内容。\\[1ex]
+\begin{exampletwouptiny}
+% not so good:
+Let a and b be distinct positive
+integers, and let c = a - b + 1.
+
+% much better:
+Let $a$ and $b$ be distinct positive
+integers, and let $c = a - b + 1$.
+\end{exampletwouptiny}
+\item 美元符号必须成对使用——一个用于开始数学内容，另一个用于结束。
+\item \LaTeX{} 自动处理间距；它会忽略你的空格。
+\begin{exampletwouptiny}
+Let $y=mx+b$ be \ldots
+
+Let $y = m x + b$ be \ldots
+\end{exampletwouptiny}
+\end{itemize}
+\end{frame}
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\begin{frame}[fragile]{\insertsubsection{}：记号}
+\begin{itemize}
+\item 用插入符 \keystrokebftt{\^} 表示上标，用下划线 \keystrokebftt{\_} 表示下标。
+\begin{exampletwouptiny}
+$y = c_2 x^2 + c_1 x + c_0$
+\end{exampletwouptiny}
+\vskip 2ex
+
+\item 用花括号 \keystrokebftt{\{} \keystrokebftt{\}} 将上标和下标分组。
+\begin{exampletwouptiny}
+$F_n = F_n-1 + F_n-2$     % oops!
+
+$F_n = F_{n-1} + F_{n-2}$ % ok!
+\end{exampletwouptiny}
+\vskip 2ex
+
+\item 有用于希腊字母和常见记号的命令。
+\begin{exampletwouptiny}
+$\mu = A e^{Q/RT}$
+
+$\Omega = \sum_{k=1}^{n} \omega_k$
+\end{exampletwouptiny}
+\end{itemize}
+\end{frame}
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\begin{frame}[fragile]{\insertsubsection{}：行间公式}
+\begin{itemize}
+\item 如果公式又大又复杂，就用
+\cmdbegin{equation} 和 \cmdend{equation}
+将它\emph{显示}在单独一行。\\[2ex]
+\begin{exampletwouptiny}
+The roots of a quadratic equation
+are given by
+\begin{equation}
+x = \frac{-b \pm \sqrt{b^2 - 4ac}}
+         {2a}
+\end{equation}
+where $a$, $b$ and $c$ are \ldots
+\end{exampletwouptiny}
+\vskip 1em
+{\scriptsize 注意：\LaTeX{} 在数学模式中大多会忽略你的空格，但无法处理公式中的空行——不要在数学内容中留空行。}
+\end{itemize}
+\end{frame}
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\begin{frame}[fragile]{插曲：环境}
+\begin{itemize}
+\item \bftt{equation} 是一个\emph{环境}——一种上下文。
+\item 同一个命令在不同的上下文中可能产生不同的输出。
+\begin{exampletwouptiny}
+We can write
+$ \Omega = \sum_{k=1}^{n} \omega_k $
+in text, or we can write
+\begin{equation}
+  \Omega = \sum_{k=1}^{n} \omega_k
+\end{equation}
+to display it.
+\end{exampletwouptiny}
+\vskip 2ex
+\item 注意 $\Sigma$ 在 \bftt{equation} 环境中更大，以及上下标的位置如何变化，即使我们用的是相同的命令。
+\vskip 1em
+{\scriptsize 事实上，我们可以把 \bftt{\$...\$} 写成
+\cmdbegin{math}\bftt{...}\cmdend{math}。}
+\end{itemize}
+\end{frame}
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\begin{frame}[fragile]{插曲：环境}
+\begin{itemize}
+\item \cmdbs{begin} 和 \cmdbs{end} 命令用于创建许多不同的环境。
+\vskip 2ex
+
+\item \bftt{itemize} 和 \bftt{enumerate} 环境生成列表。
+\begin{exampletwouptiny}
+\begin{itemize} % for bullet points
+\item Biscuits
+\item Tea
+\end{itemize}
+
+\begin{enumerate} % for numbers
+\item Biscuits
+\item Tea
+\end{enumerate}
+\end{exampletwouptiny}
+\end{itemize}
+\end{frame}
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\begin{frame}[fragile]{插曲：宏包}
+
+\begin{itemize}
+\item 到目前为止我们使用的所有命令和环境都是 \LaTeX{} 内置的。
+
+\item \emph{宏包}是额外命令和环境的库。有数千个免费提供的宏包。
+
+\item 我们必须用 \cmdbs{usepackage} 命令在\emph{导言区}中加载每个想要使用的宏包。
+
+\item 例如：来自美国数学会的 \bftt{amsmath}。
+\begin{minted}[fontsize=\small,frame=single]{latex}
+\documentclass{article}
+\usepackage{amsmath} % preamble
+\begin{document}
+% now we can use commands from amsmath here...
+\end{document}
+\end{minted}
+\end{itemize}
+\end{frame}
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\begin{frame}[fragile]{\insertsubsection{}：使用 \bftt{amsmath} 的示例}
+\begin{itemize}
+\item 用 \bftt{equation*}（``equation-star''）排不编号的公式。
+\begin{exampletwouptiny}
+\begin{equation*}
+  \Omega = \sum_{k=1}^{n} \omega_k
+\end{equation*}
+\end{exampletwouptiny}
+\item \LaTeX{} 把相邻的字母当作相乘的变量，这并不总是你想要的。\bftt{amsmath} 为许多常见的数学运算符定义了命令。
+\begin{exampletwouptiny}
+\begin{equation*} % bad!
+ min_{x,y} (1-x)^2 + 100(y-x^2)^2
+\end{equation*}
+\begin{equation*} % good!
+\min_{x,y}{(1-x)^2 + 100(y-x^2)^2}
+\end{equation*}
+\end{exampletwouptiny}
+\item 对于其他的运算符，可以使用 \cmdbs{operatorname}。
+\begin{exampletwouptiny}
+\begin{equation*}
+\beta_i =
+\frac{\operatorname{Cov}(R_i, R_m)}
+     {\operatorname{Var}(R_m)}
+\end{equation*}
+\end{exampletwouptiny}
+\end{itemize}
+\end{frame}
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\begin{frame}[fragile]{\insertsubsection{}：使用 \bftt{amsmath} 的示例}
+\begin{itemize}{\small
+\item 将一连串公式在等号处对齐
+\begin{align*}
+(x+1)^3 &= (x+1)(x+1)(x+1) \\
+        &= (x+1)(x^2 + 2x + 1) \\
+        &= x^3 + 3x^2 + 3x + 1
+\end{align*}
+使用 \bftt{align*} 环境。
+
+% for whatever reason, this doesn't play well with the twoup environment
+\begin{minted}[fontsize=\small,frame=single]{latex}
+\begin{align*}
+(x+1)^3 &= (x+1)(x+1)(x+1) \\
+        &= (x+1)(x^2 + 2x + 1) \\
+        &= x^3 + 3x^2 + 3x + 1
+\end{align*}
+\end{minted}
+\item 和号 \keystrokebftt{\&} 将左栏（$=$ 之前）与右栏（$=$ 之后）分开。
+\item 双反斜线 \keystrokebftt{\bs}\keystrokebftt{\bs} 开始新的一行。}\end{itemize}
+\end{frame}
+
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\begin{frame}[fragile]{排版练习 2}
+
+\begin{block}{用 \LaTeX{} 排版以下内容：}
+Let $X_1, X_2, \ldots, X_n$ be a sequence of independent and identically
+distributed random variables with $\operatorname{E}[X_i] = \mu$ and
+$\operatorname{Var}[X_i] = \sigma^2 < \infty$, and let
+\begin{equation*}
+S_n = \frac{1}{n}\sum_{i=1}^{n} X_i
+\end{equation*}
+denote their mean. Then as $n$ approaches infinity, the random variables
+$\sqrt{n}(S_n - \mu)$ converge in distribution to a normal $N(0, \sigma^2)$.
+\end{block}
+\vskip 2ex
+\begin{center}
+\fbox{\href{\wlnewdoc{basics-exercise-2.tex}}{%
+点击此处在 \wllogo{} 中打开该练习}}
+\end{center}
+\begin{itemize}
+\item 提示：$\infty$ 的命令是 \cmdbs{infty}。
+\item 尝试之后，
+\fbox{\href{\wlnewdoc{basics-exercise-2-solution.tex}}{%
+点击这里查看我的解答}}。
+\end{itemize}
+\end{frame}
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\begin{frame}{第一部分结束}
+\begin{itemize}
+\item 恭喜！你已经学会了如何 \ldots
+\begin{itemize}
+\item 在 \LaTeX{} 中排版文本。
+\item 使用许多不同的命令。
+\item 在错误出现时处理它们。
+\item 排版一些漂亮的数学公式。
+\item 使用几种不同的环境。
+\item 加载宏包。
+\end{itemize}
+\item 真是太棒了！
+\item 在第二部分中，我们将看到如何用 \LaTeX{} 编写带有章节、交叉引用、图表和参考文献的结构化文档。到时候见！
+\end{itemize}
+\end{frame}
+
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+% 附录：原中文译者自行补充的中文排版参考内容，英文原版没有此部分。
+% 放在正文之后，仅作参考；前面的主体内容仍按英文原版忠实翻译。
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\section{附录：中文排版参考（译者补充，非原版内容）}
+
+\begin{frame}{附录说明}
+\begin{itemize}
+\item 以下页面来自原中文译本，是译者自行添加的中文排版教学内容，英文原版没有对应内容。
+\item 放在此处仅作参考，不影响前面按英文原版忠实翻译的主体内容。
+\end{itemize}
+\end{frame}
+
+\subsection{附录：入门阶段的中文文档示例}
 \begin{frame}[fragile]{\insertsubsection}
 \begin{itemize}
 \item \LaTeX{} CJKutf8（已过时）：
@@ -169,378 +538,6 @@
 \end{center}
 \end{itemize}
 \end{frame}
-
-%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
-%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
-%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
-\begin{frame}[fragile]{\insertsubsection{} \wllogo \small{平台}}
-\begin{itemize}
-\item Overleaf 提供\LaTeX 在线编译.
-\vskip 2em
-\begin{center}
-\fbox{\href{\wlnewdoc{basics.tex}}{%
-点此在 \wllogo{} 中创建文档}}
-\\[1ex]\scriptsize{}
-为保证编译体验，最好使用 \href{http://www.google.com/chrome}{Google Chrome} 或新版 \href{http://www.mozilla.org/en-US/firefox/new/}{FireFox}浏览器。
-\end{center}
-\vskip 2ex
-\item 在浏览幻灯页时，请在 Overleaf上自己试试示例代码。
-\item \textbf{一定要动手！}
-\end{itemize}
-\end{frame}
-
-%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
-%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
-%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
-\subsection{基本文本格式}
-\begin{frame}[fragile]{\insertsubsection{}}
-\small
-\begin{itemize}
-\item 将全文放在 \cmdbegin{document} 和 \cmdend{document}之间。
-\item 通常直接输入即可。
-\begin{exampletwouptiny}
-英文单词间留空格即可：
-star farming。
-
-自然段以换两行表示。
-\end{exampletwouptiny}
-\item 源代码多余空格不计；LaTeX会根据语言设置决定字距。
-\begin{exampletwouptiny}
-中英转换时many      spaces及英文
-单词间有空格。
-中文间         空格不显示。
-
-多个空格用
-\emph{\char`\\ 反斜线}$+$空格
-强制\ \ \ \ \ \ 转换。
-\end{exampletwouptiny}
-\end{itemize}
-\end{frame}
-
-%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
-%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
-%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
-\begin{frame}[fragile]{\insertsubsection{}：易错点}
-\small
-\begin{itemize}
-\item 英文引号:\\
-左上角的 \keystroke{\`{}} 键表左引号；单引号\keystroke{\'{}} 表右引号.
-\begin{exampletwouptiny}
-单引号: `文本'.
-
-双引号: ``文本''.
-\end{exampletwouptiny}
-
-\item \LaTeX 中的保留符号:\\[1ex]
-\begin{tabular}{cl}
-\keystrokebftt{\%} & 百分号              \\
-\keystrokebftt{\#} & 井号     \\
-\keystrokebftt{\&} & ampersand                 \\
-\keystrokebftt{\$} & 美元符号               \\
-\end{tabular}
-\item 直接输入会导致语法错误。在前面加上反斜线以\emph{强制转换}
-\begin{exampletwoup}
-\$\%\&\#!
-\end{exampletwoup}
-\end{itemize}
-\end{frame}
-
-%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
-%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
-%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
-\begin{frame}[fragile]{处理异常信息}
-\begin{itemize}
-\item \LaTeX{} 有可能会不理解你的命令。这时它会停止编译，并返回错误信息。
-\item 比如，你若把 \cmdbs{emph} 拼成 \cmdbs{meph}，或把 \cmdbs{main} 拼成 \cmdbs{mian}，\LaTeX{} 就会出错，告诉你出现了\bftt{undefined control sequence（未定义命令）}，因为``meph'' 和 ``mian''都不是可处理的命令。
-\end{itemize}
-\begin{block}{处理建议}
-\begin{enumerate}
-\item 别害怕！出错很正常。
-\item 出现就要马上查错——如果是你刚刚输入的文本引起的，就从这里开始检查。
-\item 如果有好几个，就从第一个开始——甚至可能是在它之前的文本出的错。
-\end{enumerate}
-\end{block}
-\end{frame}
-
-%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
-%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
-%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
-\begin{frame}[fragile]{排版练习 1}
-
-\begin{block}{用 \LaTeX 处理以下文段:
-\footnote{\url{http://en.wikipedia.org/wiki/Economy_of_the_United_States}}}
-
-在2006年三月, 国会再次将国债限额 
-上调\$0.79万亿 至\$8.97 万亿,
-约占国民生产总值 68\%。 至2008年10月
-4日, "2008年经济紧急稳定法案" 
-已将目前国债上限上调至\$11.3 万亿。
-
-按 1:6.8870 的汇率，\$11.3 万亿换算
-成人民币约为\textyen77.82万亿。
-\end{block}
-\vskip 2ex
-\begin{center}
-\fbox{\href{\wlnewdoc{basics-exercise-1.tex}}{%
-点击这里在 \wllogo{}中打开该文档}}
-\end{center}
-
-\begin{itemize}
-\item 提示：注意特殊字符！
-\item 试过之后，
-\fbox{\href{\wlnewdoc{basics-exercise-1-solution.tex}}{%
-这里有我的解答}}。
-\end{itemize}
-\end{frame}
-
-%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
-%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
-%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
-\subsection{数学排版}
-\begin{frame}[fragile]{\insertsubsection{}: \$ 符号}
-\begin{itemize}
-\item 美元符号 \keystrokebftt{\$}为何被预留？他们是用来标识文本中的公式的。\\[1ex]
-\begin{exampletwouptiny}
-% 纯文本:
-令a和b为不等正整数，
-再令 c = a - b + 1。
-
-% 数学表达式经处理:
-令$a$和$b$为不等正整数，
-再令 $c = a - b + 1$。
-\end{exampletwouptiny}
-\item \$ 符号必须成对出现——一个标志【表达式】区域开始，另一个表示结束。
-\item \LaTeX{} 自动处理字符间距；它会忽略你的空格。
-\begin{exampletwouptiny}
-令$y=mx+b$ 为 \ldots
-
-令 $y = m x + b$ 为 \ldots
-\end{exampletwouptiny}
-\end{itemize}
-\end{frame}
-
-%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
-%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
-%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
-\begin{frame}[fragile]{\insertsubsection{}: 特殊记号}
-\begin{itemize}
-\item 上标前用折音号 \keystrokebftt{\^}，
-      下标前用下划线 \keystrokebftt{\_}。
-\begin{exampletwouptiny}
-$y = c_2 x^2 + c_1 x + c_0$
-\end{exampletwouptiny}
-\vskip 2ex
-
-\item 如果上下标超过了一个字符，就需要用花括号\keystrokebftt{\{} \keystrokebftt{\}}括起来。
-\begin{exampletwouptiny}
-$F_n = F_n-1 + F_n-2$     % 嗯？
-
-$F_n = F_{n-1} + F_{n-2}$ % 赞!
-\end{exampletwouptiny}
-\vskip 2ex
-
-\item 也有输入希腊字母/其他符号的命令
-\begin{exampletwouptiny}
-$\mu = A e^{Q/RT}$
-
-$\Omega = \sum_{k=1}^{n} \omega_k$
-\end{exampletwouptiny}
-\end{itemize}
-\end{frame}
-
-%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
-%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
-%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
-\begin{frame}[fragile]{\insertsubsection{}: 表达式}
-\begin{itemize}
-\item 如果公式繁杂， 就用
-	\cmdbegin{equation} and \cmdend{equation}
-	将它单行显示。
-	所有符号自动转为\bftt{$\backslash$displaystyle}\\[2ex]
-	\begin{exampletwouptiny}
-The roots of a quadratic equation
-are given by
-\begin{equation}
-x = \frac{-b \pm \sqrt{b^2 - 4ac}}
-         {2a}
-\end{equation}
-where $a$, $b$ and $c$ are \ldots
-	\end{exampletwouptiny}
-\vskip 1em
-{\scriptsize 注意: \LaTeX{} 会忽略大多数空格，但\bftt{equation}模式中不能有空行。不要像分段那样连换两行。}
-\end{itemize}
-\end{frame}
-
-%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
-%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
-%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
-\begin{frame}[fragile]{插曲：情境}
-\begin{itemize}
-\item \bftt{equation} 属于一个“\emph{environment}”，也就是排版中插入的特殊情境.
-\item 在不同情境下，同一个命令可能会有不同效果。
-\begin{exampletwouptiny}
-我们可以在行内写
-$ \Omega = \sum_{k=1}^{n} \omega_k $
-也可以单行显示
-\begin{equation}
-  \Omega = \sum_{k=1}^{n} \omega_k
-\end{equation}
-这个公式。
-\end{exampletwouptiny}
-\vskip 2ex
-\item 注意到 $\Sigma$ 在 \bftt{equation} 情境里更大,上下标也换了位置。 
-\vskip 1em
-{\scriptsize 其实 \bftt{\$...\$} 相当于
-\cmdbegin{math}\bftt{...}\cmdend{math}.}
-\end{itemize}
-\end{frame}
-
-%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
-%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
-%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
-\begin{frame}[fragile]{插曲：情境}
-\begin{itemize}
-\item \cmdbs{begin} 和 \cmdbs{end} 命令能定义许多情境。
-\vskip 2ex
-
-\item \bftt{itemize} 和 \bftt{enumerate} 生成列表
-\begin{exampletwouptiny}
-\begin{itemize} % 无序列表
-\item[-] 符号自定义
-\item[什么] 都可以
-\end{itemize}
-
-\begin{enumerate} % 有序列表
-\item 没有太大自由
-\item 但也有选项 % 宏包和自定义命令
-\end{enumerate}
-
-\end{exampletwouptiny}
-\end{itemize}
-\end{frame}
-
-%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
-%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
-%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
-\begin{frame}[fragile]{插曲：宏包}
-
-\begin{itemize}
-\item 我们之前用的大多数命令都是
-\LaTeX 预设的。
-
-\item \emph{宏包/Packages} 是自定义命令和情境的档案室。
-
-\item 我们使用的宏包需要在头文件里用
-\cmdbs{usepackage}命令加载.
-
-\item 例：\emph{American Mathematical Society}的\bftt{amsmath} 宏包。
-\begin{minted}[fontsize=\small,frame=single]{latex}
-\documentclass{article}
-\usepackage{amsmath} % 头文件
-\begin{document}
-% 这里可以使用 amsmath 的命令了……
-\end{document}
-\end{minted}
-\end{itemize}
-\vskip 1em
-\begin{center}
-\fbox{
-\href{https://www.ctan.org/pkg/amsmath?lang=en}{%
-\bftt{amsmath}说明文档}}
-\end{center}
-\end{frame}
-
-%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
-%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
-%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
-\begin{frame}[fragile]{\insertsubsection{}：\bftt{amsmath}示例}
-\begin{itemize}
-\item 表达式不想编号就用\bftt{equation*} (``加星equation'') 
-\begin{exampletwouptiny}
-\begin{equation*}
-  \Omega = \sum_{k=1}^{n} \omega_k
-\end{equation*}
-\end{exampletwouptiny}
-\item \LaTeX{} 认为数学模式下相邻的字母都是相乘关系，因而都是强调字体。\bftt{amsmath} 里定义了一些常用函数的专有名。
-\begin{exampletwouptiny}
-\begin{equation*} % 格式不对!
- min_{x,y} (1-x)^2 + 100(y-x^2)^2
-\end{equation*}
-\begin{equation*} % 赞!
-\min_{x,y}{(1-x)^2 + 100(y-x^2)^2}
-\end{equation*}
-\end{exampletwouptiny}
-\item 你也可以用 \cmdbs{operatorname} 自定义专有名称。
-\begin{exampletwouptiny}
-\begin{equation*}
-\beta_i =
-\frac{\operatorname{Cov}(R_i, R_m)}
-     {\operatorname{Var}(R_m)}
-\end{equation*}
-\end{exampletwouptiny}
-\end{itemize}
-\end{frame}
-
-%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
-%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
-%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
-\begin{frame}[fragile]{\insertsubsection{}：\bftt{amsmath}示例}
-\begin{itemize}{\small
-\item 若需将方程式沿等号对齐
-\begin{align*}
-(x+1)^3 &= (x+1)(x+1)(x+1) \\
-        &= (x+1)(x^2 + 2x + 1) \\
-        &= x^3 + 3x^2 + 3x + 1
-\end{align*}
-可使用 \bftt{align*} 情境。
-
-% for whatever reason, this doesn't play well with the twoup environment
-\begin{minted}[fontsize=\small,frame=single]{latex}
-\begin{align*}
-(x+1)^3 &= (x+1)(x+1)(x+1) \\
-        &= (x+1)(x^2 + 2x + 1) \\
-        &= x^3 + 3x^2 + 3x + 1
-\end{align*}
-\end{minted}
-\item 用and符号 \keystrokebftt{\&} 分开左栏 (同一行里
-$=$前)和右栏($=$后)。
-\item 双反斜线 \keystrokebftt{\bs}\keystrokebftt{\bs} 换行}\end{itemize}
-\end{frame}
-
-
-%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
-%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
-%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
-\begin{frame}[fragile]{排版练习 2}
-
-\begin{block}{用 \LaTeX 处理以下文段：}
-令 $X_1, X_2, \ldots, X_n$ 为一组期望值 
-$\operatorname{E}[X_i] = \mu$，方差 
-$\operatorname{Var}[X_i] = \sigma^2 < \infty$
-的独立同分布随机变量，且用
-\begin{equation*}
-S_n = \frac{1}{n}\sum_{i}^{n} X_i
-\end{equation*}
-表示其平均值。当 $n$ 趋于无穷时, 
-随机变量  $\sqrt{n}(S_n - \mu)$ 
-将依分布收敛至正态分布 $N(0, \sigma^2)$。
-\end{block}
-\vskip 2ex
-\begin{center}
-\fbox{\href{\wlnewdoc{basics-exercise-2.tex}}{%
-点击这里在 \wllogo{} 中打开该文档}}
-\end{center}
-\begin{itemize}
-\item 提示：用\cmdbs{infty}输入无穷符号。
-\item 试过之后，
-\fbox{\href{\wlnewdoc{basics-exercise-2-solution.tex}}{%
-这里有我的解答}}.
-\end{itemize}
-\end{frame}
-
-%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
-%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
-%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 
 \subsection{中文排版}
 \begin{frame}[fragile]{\insertsubsection{}: 粗体，斜体和强调}
@@ -654,25 +651,5 @@ S_n = \frac{1}{n}\sum_{i}^{n} X_i
 这里有我的代码}}.
 \end{itemize}
 \end{frame}
-
-%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
-%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
-%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
-\begin{frame}{第一节结束}
-\begin{itemize}
-\item 不错！你已经学会了 \ldots
-\begin{itemize}
-\item 在 \LaTeX 中排版文档；
-\item 使用多种命令；
-\item 处理异常情况；
-\item 生成漂亮的数学表达式；
-\item 插入情境处理特殊文本；
-\item 加载宏包。
-\end{itemize}
-\item 给自己一朵小红花！
-\item 第二节里，我们会学习用 \LaTeX{} 写带有章节、引用、图表、引用的多层文档。下节课见！
-\end{itemize}
-\end{frame}
-
 
 \end{document}

@@ -7,7 +7,7 @@
 
 \input{preamble.tex}
 
-\subtitle{第二节：多层文档...}
+\subtitle{第二部分：结构化文档 \& 更多}
 
 \begin{document}
 
@@ -21,7 +21,7 @@
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
-\section{分层文档}
+\section{结构化文档}
 
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
@@ -37,16 +37,16 @@
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 \begin{frame}{\insertsection}
 \begin{itemize}
-\item 在第一节，我们学习了一些命令和情境。它们能将文本和公式转换成各种格式。
-\item 现在我们学习控制文档结构。这会用到另一些命令和情境。
+\item 在第一部分，我们学习了用于排版文本和数学的命令与环境。
+\item 现在，我们将学习用于组织文档结构的命令和环境。
 \item 你可以在Overleaf中试试这些新命令:
 \end{itemize}
 \vskip 2em
 \begin{center}
 \fbox{\href{\wlnewdoc{basics.tex}}{%
-点此打开\wllogo{}示例文档}}
+点此在 \wllogo{} 中打开示例文档}}
 \\[1ex]\scriptsize{}
-为保证编译体验，最好使用 \href{http://www.google.com/chrome}{Google Chrome} 或新版 \href{http://www.mozilla.org/en-US/firefox/new/}{FireFox}浏览器。
+为获得最佳效果，请使用 \href{http://www.google.com/chrome}{Google Chrome} 或新版 \href{http://www.mozilla.org/en-US/firefox/new/}{FireFox}。
 \end{center}
 \vskip 2ex
 \begin{itemize}
@@ -57,12 +57,12 @@
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
-\subsection{标题页和摘要}
+\subsection{标题与摘要}
 \begin{frame}[fragile]{\insertsubsection}
 \begin{itemize}{\small
-\item 在头文件中告诉 \LaTeX{} 标题 \cmdbs{title} 和作者 \cmdbs{author}。
+\item 在导言区告诉 \LaTeX{} 标题 \cmdbs{title} 和作者 \cmdbs{author}。
 \item 然后在正文中用\cmdbs{maketitle} 生成标题。
-\item 把摘要放在\bftt{abstract}情境里。
+\item 用 \bftt{abstract} 环境制作摘要。
 }\end{itemize}
 \begin{minipage}{0.55\linewidth}
 \inputminted[fontsize=\scriptsize,frame=single,resetmargins]{latex}%
@@ -79,7 +79,7 @@
 \subsection{章节}
 \begin{frame}{\insertsubsection}
 \begin{itemize}{\small
-\item 使用 \cmdbs{section} 和 \cmdbs{subsection}分层即可。
+\item 直接使用 \cmdbs{section} 和 \cmdbs{subsection} 即可。
 \item 你猜 \cmdbs{section*} 和 \cmdbs{subsection*} 有什么效果？
 }\end{itemize}
 \begin{minipage}{0.55\linewidth}
@@ -94,11 +94,11 @@
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
-\subsection{标签和引用}
+\subsection{标签与交叉引用}
 \begin{frame}[fragile]{\insertsubsection}
 \begin{itemize}{\small
 \item 用 \cmdbs{label} 和 \cmdbs{ref} 自动编号
-\item \bftt{amsmath} 宏包提供 \cmdbs{eqref} 以引用表达式。
+\item \bftt{amsmath} 宏包提供 \cmdbs{eqref}，用于引用公式。
 }\end{itemize}
 \begin{minipage}{0.55\linewidth}
 \inputminted[fontsize=\scriptsize,frame=single,resetmargins]{latex}%
@@ -113,26 +113,26 @@
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 \subsection{练习}
-\begin{frame}[fragile]{多层文档练习}
+\begin{frame}[fragile]{结构化文档练习}
 
-\begin{block}{用 \LaTeX 输入这篇短论文：
-\footnote{英文版来自 \url{http://pdos.csail.mit.edu/scigen/}，一个论文随机生成器，中文版是笠翁对韵，三字经和千字文。}}
+\begin{block}{用 \LaTeX 排版这篇短论文：
+\footnote{来自 \url{http://pdos.csail.mit.edu/scigen/}，一个论文随机生成器。}}
 \begin{center}
 \fbox{\href{\fileuri/exercise-part2-structure-sol.pdf}{%
-点击打开文档}}
+点击打开论文}}
 \end{center}
-你的目标就是这样的文档。用 \cmdbs{ref} 和 \cmdbs{eqref}；不要在文本中直接写章节和方程编号。
+让你的论文看起来像这样。用 \cmdbs{ref} 和 \cmdbs{eqref}，避免在正文中显式写出章节和公式编号。
 \end{block}
 \vskip 2ex
 \begin{center}
 \fbox{\href{\wlnewdoc{exercise-part2-structure.tex}}{%
-点此在 \wllogo{} 中打开该练习的源码}}
+点此在 \wllogo{} 中打开这个练习}}
 \end{center}
 
 \begin{itemize}
 \item 试过后，
 \fbox{\href{\wlnewdoc{exercise-part2-structure-sol.tex}}{%
-这里有我的代码}}.
+点击查看我的解答}}.
 \end{itemize}
 \end{frame}
 
@@ -153,7 +153,7 @@
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
-\subsection{图象}
+\subsection{图形}
 \begin{frame}[fragile]{\insertsubsection}
 \begin{itemize}
 \item 需要 \bftt{graphicx} 宏包提供
@@ -169,33 +169,32 @@
   angle=270]{gerbil}
 \end{exampletwouptiny}
 
-\tiny{图象使用许可：\href{https://pixabay.com/en/animal-apple-attractive-beautiful-1239390/}{CC0}}
+\tiny{图像使用许可：\href{https://pixabay.com/en/animal-apple-attractive-beautiful-1239390/}{CC0}}
 \end{frame}
 
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
-\begin{frame}[fragile]{插曲：非必需参数}
+\begin{frame}[fragile]{插曲：可选参数}
 \begin{itemize}
-\item 非必需参数都放在方括号 \keystrokebftt{[} \keystrokebftt{]} 里，而非花括号 \keystrokebftt{\{} \keystrokebftt{\}}。
-\item \cmdbs{includegraphics} 命令有许多参数可调整。这些非必需参数可以调整图像显示的方式。比如\bftt{width=0.3\cmdbs{textwidth}} 使图像宽度变为文段宽(\cmdbs{textwidth})乘以$0.3$。
+\item 可选参数都放在方括号 \keystrokebftt{[} \keystrokebftt{]} 里，而非花括号 \keystrokebftt{\{} \keystrokebftt{\}}。
+\item \cmdbs{includegraphics} 接受一些可选参数，可在图片插入时对其进行变换。例如，\bftt{width=0.3\cmdbs{textwidth}} 使图片占正文宽度（\cmdbs{textwidth}）的 30\%。
 \item \cmdbs{documentclass} 也有可选参数。比如：
 \mint{latex}|\documentclass[12pt,twocolumn]{article}|
 \vskip 3ex
-将字体放大至12pt（小四）并用\bftt{twocolomn}分成两栏.
-\item 去哪里查找这些可调整的参数？片末有资源。
+使文字变大（12pt）并分成两栏。
+\item 去哪里查找这些信息？本演示文稿末尾的幻灯片给出了更多信息的链接。
 \end{itemize}
 \end{frame}
 
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
-\subsection[fragile]{图片位置/Floats}
+\subsection[fragile]{浮动体}
 \begin{frame}{\insertsubsection}
 \begin{itemize}
-\item \LaTeX{} 允许自定义图片位置 (“浮动”格式).
-\item 你也可以添加图注
-\cmdbs{ref}.
+\item 让 \LaTeX{} 决定图片放在哪里（它可以“浮动”）。
+\item 你也可以给图片添加图注，并可用 \cmdbs{ref} 引用它。
 \end{itemize}
 \begin{minipage}{0.55\linewidth}
 \inputminted[fontsize=\scriptsize,frame=single,resetmargins]{latex}%
@@ -205,36 +204,36 @@
 \includegraphics[width=\textwidth,clip,trim=2in 5in 3in 1in]{ex-p2-media-graphics.pdf}
 \end{minipage}
 
-\tiny{图象使用许可：\href{https://pixabay.com/en/animal-apple-attractive-beautiful-1239390/}{CC0}}
+\tiny{图像使用许可：\href{https://pixabay.com/en/animal-apple-attractive-beautiful-1239390/}{CC0}}
 \end{frame}
 
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
-\subsection{制表}
+\subsection{表格}
 \begin{frame}[fragile]{\insertsubsection}
 \begin{itemize}
-\item \LaTeX{} 制表，习惯了其实很方便。
+\item \LaTeX{} 中的表格需要一些时间来适应。
 \item 用 \bftt{tabularx} 宏包的 \bftt{tabular}表格情境。 
 \item 花括号里是各栏对齐方式——\textbf{l}eft左对齐, \textbf{r}ight右对齐, \textbf{r}ight右对齐.
 \begin{exampletwouptiny}
 \begin{tabular}{lrr}
-物品   & 数量 & 单价 \$ \\
-冬瓜   & 1   & 199.99  \\
-南瓜   & 2   & 399.99  \\
-西瓜   & 3   & 19.99   \\
+Item   & Qty & Unit \$ \\
+Widget & 1   & 199.99  \\
+Gadget & 2   & 399.99  \\
+Cable  & 3   & 19.99   \\
 \end{tabular}
 \end{exampletwouptiny}
 \item 这部分也能设置纵向分割线; \cmdbs{hline} 生成横向分割线。
 \begin{exampletwouptiny}
 \begin{tabular}{|l|r|r|} \hline
-物品   & 数量 & 单价 \$ \\\hline
-冬瓜   & 1   & 199.99  \\
-南瓜   & 2   & 399.99  \\
-西瓜   & 3   & 19.99   \\\hline
+Item   & Qty & Unit \$ \\\hline
+Widget & 1   & 199.99  \\
+Gadget & 2   & 399.99  \\
+Cable  & 3   & 19.99   \\\hline
 \end{tabular}
 \end{exampletwouptiny}
-\item 用and符号 \keystrokebftt{\&} 分栏，双反斜线 \keystrokebftt{\bs}\keystrokebftt{\bs} 换行 (和第一部分 \bftt{align*} 情境中格式一样).
+\item 用 \& 符号 \keystrokebftt{\&} 分隔列，用双反斜线 \keystrokebftt{\bs}\keystrokebftt{\bs} 开始新行（和我们在第一部分见到的 \bftt{align*} 环境一样）。
 \end{itemize}
 \end{frame}
 
@@ -242,7 +241,7 @@
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 \addtocontents{toc}{\newpage}
-\section{引用}
+\section{参考文献}
 
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
@@ -259,9 +258,9 @@
 \subsection{bib\TeX}
 \begin{frame}[fragile]{\insertsubsection{} 1}
 \begin{itemize}
-\item 要想用\LaTeX{}自动处理脚注，文献页等，需先把参考文献用“bibtex”数据库格式放在一个 \bftt{.bib} 文档里：
+\item 把你的参考文献以 bibtex 数据库格式放入一个 \bftt{.bib} 文件中：
 \inputminted[fontsize=\scriptsize,frame=single]{latex}{ex-p2-bib.bib}
-\item 大多数引用处理器都能生成bibtex格式文件。
+\item 大多数参考文献管理器都能导出为 bibtex 格式。
 \end{itemize}
 \end{frame}
 
@@ -278,7 +277,7 @@
 }
 \end{minted}
 \item 最好用作者/年份/标题作为关键字。
-\item \LaTeX{} 可以自动将文内引用的资料按统一格式处理，并在文尾生成单独页面；它预存了常用的格式，也支持自定义。
+\item \LaTeX{} 可以自动排版文内引用并生成参考文献列表；它知道大多数标准样式，你也可以设计自己的样式。
 \end{itemize}
 \end{frame}
 
@@ -287,7 +286,7 @@
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 \begin{frame}[fragile]{\insertsubsection{} 3}
 \begin{itemize}
-\item 用 \bftt{natbib} 宏包\footnote{T还有一个功能更多的 \bftt{biblatex} 宏包。不过大多数文档还是用
+\item 用 \bftt{natbib} 宏包\footnote{有一个功能更多的 \bftt{biblatex} 宏包，不过大多数论文模板仍在使用
   \bftt{natbib}。} 处理 \cmdbs{citet} 和 \cmdbs{citep}。
 \item 在文尾插入 \cmdbs{bibliography} 命令并设置引用格式 \cmdbs{bibliographystyle}。
 \end{itemize}
@@ -306,7 +305,7 @@
 \subsection{练习}
 \begin{frame}[fragile]{练习：组装文档}
 
-为之前练习中的论文添加图片和引用部分。
+为上一个练习中的论文添加一张图片和参考文献。
 
 \begin{enumerate}
 \item 下载示例文档到本地
@@ -325,7 +324,7 @@
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
-\section{就结束啦？}
+\section{接下来是什么？}
 
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
@@ -339,7 +338,7 @@
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
-\subsection{更多技巧}
+\subsection{更多实用功能}
 \begin{frame}[fragile]{\insertsubsection}
 \begin{itemize}
 \item 添加 \cmdbs{tableofcontents} 命令，可自动提取 \cmdbs{section} 中的信息并生成目录.
@@ -365,13 +364,13 @@ $$
 \subsection{常用宏包}
 \begin{frame}{\insertsubsection}
 \begin{itemize}
-\item \bftt{beamer}: 做幻灯片（就是我）
-\item \bftt{todonotes}: 注释和备忘
-\item \bftt{tikz}: 制图惊艳
-\item \bftt{pgfplots}: \LaTeX 绘图
-\item \bftt{listings}: 在 \LaTeX 中显示源码
-\item \bftt{spreadtab}: 在 \LaTeX 中制表
-\item \bftt{gchords}, \bftt{guitar}: 吉他和弦和图氏记谱
+\item \bftt{beamer}: 制作演示文稿（比如这份！）
+\item \bftt{todonotes}: 注释与待办事项管理
+\item \bftt{tikz}: 制作精美的图形
+\item \bftt{pgfplots}: 在 \LaTeX 中绘制图表
+\item \bftt{listings}: 在 \LaTeX 中排版源代码
+\item \bftt{spreadtab}: 在 \LaTeX 中创建电子表格
+\item \bftt{gchords}, \bftt{guitar}: 吉他和弦与六线谱
 \item \bftt{cwpuzzle}: 填字游戏
 \end{itemize}
 \url{https://www.overleaf.com/latex/examples} 和 \url{http://texample.net}
@@ -387,12 +386,12 @@ $$
 \item 若想在自己电脑上编译 \LaTeX{}，需使用 \LaTeX{}
 \emph{distribution}(发布版)。发布版包括一个 \bftt{latex} 编译器及（通常）上千个宏包.
 \begin{itemize}
-\item Windows操作系统: \href{http://miktex.org/}{Mik\TeX} or \href{http://tug.org/texlive/}{\TeX Live}
+\item 在 Windows 上：\href{http://miktex.org/}{Mik\TeX} 或 \href{http://tug.org/texlive/}{\TeX Live}
 \item Linux: \href{http://tug.org/texlive/}{\TeX Live}
 \item Mac: \href{http://tug.org/mactex/}{Mac\TeX}
 \end{itemize}
 \item 需要一个支持\LaTeX{} 的文本编辑器。\url{http://en.wikipedia.org/wiki/Comparison_of_TeX_editors} 上有不少选择。
-\item 需要进一步学习 \bftt{latex} 和有关工具——下一页提供了一些资料。
+\item 你还需要进一步了解 \bftt{latex} 及其相关工具的工作方式——见下一页的资源。
 \end{itemize}
 \end{frame}
 
@@ -402,12 +401,17 @@ $$
 \subsection{在线资料}
 \begin{frame}{\insertsubsection}
 \begin{itemize}
-\item \href{http://en.wikibooks.org/wiki/LaTeX}{The \LaTeX{} Wikibook} ——实用的教程和参考资料。
-\item \href{http://tex.stackexchange.com/}{\TeX{} Stack Exchange} ——先搜索已解决问题再提问；很快就有优质解答。
-\item \href{http://www.latex-community.org/}{\LaTeX{} Community} ——庞大用户论坛
+\item \href{https://www.overleaf.com/learn}{The Overleaf Learn Wiki} ---
+收录了这些幻灯片、更多教程和参考资料。
+\item \href{http://en.wikibooks.org/wiki/LaTeX}{The \LaTeX{} Wikibook} ---
+优秀的教程和参考资料。
+\item \href{http://tex.stackexchange.com/}{\TeX{} Stack Exchange} ---
+提问并以极快的速度得到优质解答。
+\item \href{http://www.latex-community.org/}{\LaTeX{} Community} ---
+一个大型在线论坛
 \item \href{http://ctan.org/}{Comprehensive \TeX{} Archive Network (CTAN)} ---
-包括超四千份宏包和代码说明。
-\item 搜索引擎返回的大多都是以上网站。
+四千多个宏包，外加文档。
+\item Google 通常会将你带到以上某个网站。
 \end{itemize}
 \end{frame}
 

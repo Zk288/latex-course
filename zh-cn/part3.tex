@@ -4,7 +4,7 @@
 
 \input{preamble.tex}
 
-\subtitle{第三节：还有幻灯，还有……}
+\subtitle{第三部分：不只是论文：演示文稿 \& 更多}
 
 \newcommand{\alice}[1]{\todo[color=green!40]{#1}}
 \newcommand{\bob}[1]{\todo[color=purple!40]{#1}}
@@ -54,19 +54,19 @@
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 \begin{frame}[fragile]{\insertsection}
 \begin{itemize}
-\item 你输入纯文本\texttt{plain text}，再用命令 \cmd{commands} 描述其结构、目的和效果。
-\item \texttt{latex} 编译器处理命令，生成漂亮排版。
+\item 你用纯文本 \texttt{plain text} 撰写文档，用 \cmd{commands} 描述其结构和含义。
+\item \texttt{latex} 程序处理你的文本和命令，生成排版精美的文档。
 \end{itemize}
 \vskip 2ex
 \begin{center}
 \begin{minted}[frame=single]{latex}
-你是\emph{萍，--凭，}--凭什么打我的儿子？ 
+The rain in Spain falls \emph{mainly} on the plain.
 \end{minted}
 \vskip 2ex
-\tikz\node[single arrow,fill=lime,font=\ttfamily\bfseries,%
-  rotate=270,xshift=-1em]{\ \large{latex}\ \ \ };
+\tikz\node[single arrow,fill=gray,font=\ttfamily\bfseries,%
+  rotate=270,xshift=-1em]{latex};
 \vskip 2ex
-\fbox{你是\emph{萍，——凭，}——凭什么打我的儿子？}
+\fbox{The rain in Spain falls \emph{mainly} on the plain.}
 \end{center}
 \end{frame}
 
@@ -75,16 +75,15 @@
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 \begin{frame}[fragile]{\insertsection: 命令 \& 参数}
 \begin{itemize}
-\item 命令开头由\emph{backslash/反斜线} \keystrokebftt{\bs}标识。
-\item 有的命令需要参数；参数\emph{argument}放在花括号 \keystrokebftt{\{}
-\keystrokebftt{\}}里。
-\item 有的命令提供可选参数 \emph{optional arguments}。这些非必需的参数放在方括号\keystrokebftt{[} \keystrokebftt{]}里。
+\item 命令以\emph{反斜线} \keystrokebftt{\bs} 开头。
+\item 有些命令在花括号 \keystrokebftt{\{} \keystrokebftt{\}} 中接受一个\emph{参数}。
+\item 有些命令还在方括号 \keystrokebftt{[} \keystrokebftt{]} 中接受\emph{可选参数}。
 \vskip 2ex
 \begin{exampletwouptiny}
-\includegraphics[ % 文件名为必须
+\includegraphics[
   width=0.5\textwidth]{gerbil}
 
-\includegraphics[ % 旋转和相对宽度
+\includegraphics[
   width=0.3\textwidth,
   angle=270]{gerbil}
 \end{exampletwouptiny}
@@ -96,33 +95,33 @@
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
-\begin{frame}[fragile]{\insertsection: 情境}
+\begin{frame}[fragile]{\insertsection: 环境}
 \begin{itemize}
-\item 开始 \cmdbs{begin} 和结束 \cmdbs{end} 命令能定义许多情境。
+\item \cmdbs{begin} 和 \cmdbs{end} 命令用于创建许多不同的环境——情境。
 
-\item \bftt{itemize} 和 \bftt{enumerate} 生成列表。
+\item \bftt{itemize} 和 \bftt{enumerate} 环境用于生成列表。
 \vskip 2ex
 \begin{exampletwouptiny}
-\begin{itemize} % 无序列表
-\item[-] 符号自定义
-\item[什么] 都可以
+\begin{itemize} % for bullet points
+\item Biscuits
+\item Tea
 \end{itemize}
 
-\begin{enumerate} % 有序列表
-\item 没有太大自由
-\item 但也有选项 % 宏包和自定义命令
+\begin{enumerate} % for numbers
+\item Biscuits
+\item Tea
 \end{enumerate}
-
 \end{exampletwouptiny}
+
 \end{itemize}
 \end{frame}
 
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
-\begin{frame}[fragile]{\insertsection: Mathematics}
+\begin{frame}[fragile]{\insertsection: 数学}
 \begin{itemize}
-\item 公式 \bftt{equation} 情境生成带编号的数学表达式。
+\item \bftt{equation} 环境生成带编号的方程。
 \begin{exampletwouptiny}
 \begin{equation}
   \sum_{k=1}^{n} \frac{1}{2^k}
@@ -130,20 +129,20 @@
 \end{exampletwouptiny}
 \vskip 2ex
 
-\item 用美元符号 \keystrokebftt{\$} 标记行内数学式。\\[1ex]
+\item 用美元符号 \keystrokebftt{\$} 标记文本中的数学。\\[1ex]
 \begin{exampletwouptiny}
-% 纯文本:
-令a和b为不等正整数，
-再令 c = a - b + 1。
+% not so good:
+Let a and b be distinct positive
+integers, and let c = a - b + 1.
 
-% 经处理:
-令$a$和$b$为不等正整数，
-再令 $c = a - b + 1$。
+% much better:
+Let $a$ and $b$ be distinct positive
+integers, and let $c = a - b + 1$.
 \end{exampletwouptiny}
 \vskip 2ex
-\item \$ 符号必须成对出现——一个标志【表达式】区域开始，另一个表示结束。
+\item 美元符号必须成对使用——一个开始数学，一个结束它。
 \vskip 1em
-{\scriptsize 其实 \bftt{\$...\$} 相当于
+{\scriptsize 其实，我们本可以把 \bftt{\$...\$} 写成
 \cmdbegin{math}\bftt{...}\cmdend{math}.}
 \end{itemize}
 \end{frame}
@@ -153,10 +152,10 @@
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 \begin{frame}[fragile]{\insertsection: 文档结构}
 \begin{itemize}{\small
-\item 第一条命令总是 \cmdbs{documentclass} ——文档类型。
-\item 把预设的基本信息 (如标题\cmdbs{title} 和作者 \cmdbs{author}) 和需要导入的宏包放在头文件。
-\item 全文要显示的部分放在 \cmdbegin{document} 和 \cmdend{document}之间。
-\item \cmdbs{maketitle} 命令生成标题（包括作者，日期等） \cmdbs{section} 命令生成章节标题。
+\item 以 \cmdbs{documentclass} 开头——指定文档类型。
+\item 导言区包含元数据（\cmdbs{title} 和 \cmdbs{author}）和宏包。
+\item 正文内容位于 \cmdbegin{document} 和 \cmdend{document} 之间。
+\item \cmdbs{maketitle} 命令生成标题；\cmdbs{section} 命令生成带编号的小节。
 }\end{itemize}
 \begin{minipage}{0.55\linewidth}
 \inputminted[fontsize=\scriptsize,frame=single,resetmargins]{latex}%
@@ -174,24 +173,24 @@
 \begin{frame}[fragile]{\insertsection: 练习}
 
 \begin{enumerate}
-\item 这里有一篇小文章\footnote{由 \url{http://www.cgd.ucar.edu/cms/agu/scientific_talk.html} 删改}
+\item 以下是一篇短文的文本：\footnote{基于 \url{http://www.cgd.ucar.edu/cms/agu/scientific_talk.html}}
 \begin{center}
 \fbox{\href{\wlnewdoc{recap-exercise.tex}}{%
-点此在\wllogo{}中打开该文档}}
+点击在 \wllogo{} 中打开此练习}}
 \end{center}
 \vskip 2ex
-\item 添加一些\LaTeX{} 命令把它变成这样
+\item 在文本中添加 \LaTeX{} 命令，使其看起来像这样：
 \begin{center}
 \fbox{\href{\fileuri/recap-exercise-solution.pdf}{%
-点此打开示例}}
+点击打开示范文档}}
 \end{center}
 \end{enumerate}
 
 \begin{block}{提示}
 \begin{itemize}
-\item 列表可用用有序列表 \bftt{enumerate} 和无序列表 \bftt{itemize}。
-\item 要打百分号 \keystrokebftt{\%} ，需先将它用反斜线(\cmdbs{\%}) 进行 \emph{强制转换/escape} 
-\item 打方程式时，用 \cmdbs{frac} 表示分数，用 \cmdbs{left(} and \cmdbs{right)} 命令打出可自动调整大小的括弧。
+\item 列表使用 \bftt{enumerate} 和 \bftt{itemize} 环境。
+\item 要排版百分号 \keystrokebftt{\%}，需用反斜线对其进行\emph{转义}（\cmdbs{\%}）。
+\item 要排版方程，分数用 \cmdbs{frac}，括号用 \cmdbs{left(} 和 \cmdbs{right)} 命令。
 \end{itemize}
 \end{block}
 \end{frame}
@@ -199,16 +198,16 @@
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
-\section{\small{用} \protect\bftt{beamer}\small{做}演讲}
+\section{用 \protect\bftt{beamer} 做演示文稿}
 
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 \begin{frame}[fragile]{\insertsection}
 \begin{itemize}
-\item Beamer是一个用\LaTeX{}做幻灯的宏包。
-\item 它提供 \bftt{beamer} 文件类型
-\item 每个 \bftt{frame} 情境对应一张幻灯
+\item Beamer 是一个用 \LaTeX{} 创建演示文稿（比如本幻灯片！）的宏包。
+\item 它提供 \bftt{beamer} 文档类。
+\item 用 \bftt{frame} 环境创建幻灯片。
 \end{itemize}
 \begin{minipage}{0.55\linewidth}
 \inputminted[fontsize=\scriptsize,frame=single,resetmargins]{latex}%
@@ -226,12 +225,12 @@
 \begin{frame}[fragile]{\insertsection: 跟着学}
 
 \begin{itemize}
-\item 在学习之后的幻灯片时，请你也动手试一试。可以本地安装\LaTeX{}，也可以在\wllogo{}中打开文档。
+\item 在浏览接下来的幻灯片时，请把示例输入到 \wllogo 上的示例文档中，亲自试一试。
 \end{itemize}
 \vskip 2ex
 \begin{center}
 \fbox{\href{\wlnewdoc{beamer-minimal.tex}}{%
-点此打开 \wllogo{} 示例幻灯片}}
+点击在 \wllogo{} 中打开示例文档}}
 \end{center}
 \end{frame}
 
@@ -239,11 +238,11 @@
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 \begin{frame}[fragile]
-\frametitle{\insertsection: 幻灯页}
+\frametitle{\insertsection: 幻灯片页}
 \begin{itemize}
-\item 用 \cmdbs{frametitle} 设置幻灯页标题。
-\item 再添加内容。
-\item 本页面源码在这里……
+\item 用 \cmdbs{frametitle} 为幻灯片设置标题。
+\item 然后向幻灯片添加内容。
+\item 本幻灯片的源码如下：
 \vskip 2ex
 \inputminted[fontsize=\scriptsize,frame=single,resetmargins]{latex}%
   {beamer-frame.tex}
@@ -253,11 +252,10 @@
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
-\begin{frame}[fragile]{\insertsection: 章节}
+\begin{frame}[fragile]{\insertsection: 小节}
 \begin{itemize}
-\item 你可以用 \cmdbs{section} 组织你的幻灯片 \bftt{frame}；
-\bftt{beamer} 会自动提取信息组成目录.
-\item 用 \cmdbs{tableofcontents} 生成目录。以下是这部幻灯片的目录。在方括号内输入\bftt{currentsection} 选项可以高亮目前章节。
+\item 你可以用 \cmdbs{section} 把 \bftt{frame} 分组，\bftt{beamer} 会用它们创建自动目录。
+\item 用 \cmdbs{tableofcontents} 命令生成目录。这里是本演示文稿的目录。\bftt{currentsection} 选项会高亮当前小节。
 \vskip 2ex
 \begin{exampletwouptiny}
 \tableofcontents[currentsection]
@@ -268,13 +266,13 @@
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
-\begin{frame}[fragile]{\insertsection: 多列排版}
+\begin{frame}[fragile]{\insertsection: 多栏排版}
 \begin{columns}
 \begin{column}{0.4\textwidth}
 \begin{itemize}
-\item 用\bftt{columns} 和 \bftt{column} 情境分栏。
-\item 每个 \bftt{column} 的宽度由参数决定。
-\item 参见 \bftt{multicol} 宏包（含自动分栏效果）。
+\item 用 \bftt{columns} 和 \bftt{column} 环境把幻灯片分成多栏。
+\item 每个 \bftt{column} 的参数决定其宽度。
+\item 另见 \bftt{multicol} 宏包，它会自动把内容分成多栏。
 \end{itemize}
 \end{column}
 \begin{column}{0.6\textwidth}
@@ -282,9 +280,9 @@
 \begin{columns}
   \begin{column}{0.4\textwidth}
     \begin{itemize}
-    \item 用\bftt{columns} 和 \bftt{column} ...
-    \item 每个 \bftt{column} 的宽度 ...
-    \item 参见 \bftt{multicol} 宏包 ...
+    \item Use the columns ...
+    \item The argument ...
+    \item See also the ...
     \end{itemize}
   \end{column}
   \begin{column}{0.6\textwidth}
@@ -305,37 +303,38 @@
 \item 用 \cmdbs{emph} 或 \cmdbs{alert} 高亮：
 \vskip 1ex
 \begin{exampletwouptiny}
-我应该 \emph{强调} 这个 \alert{重} 点。
+I should \emph{emphasise} that
+this is an \alert{important} point.
 \end{exampletwouptiny}
 \vskip 1ex
 
-\item 你想选用粗体和花体也可以：
+\item 或指定粗体或斜体：
 \vskip 1ex
 \begin{exampletwouptiny}
-\textbf{粗体}字。
-\textit{花体}字。
+Text in \textbf{bold face}.
+Text in \textit{italics}.
 \end{exampletwouptiny}
 \vskip 1ex
 
-\item 或改变颜色 (按AmE美式拼Color):
+\item 或指定一种颜色（美式拼写）：
 \vskip 1ex
 \begin{exampletwouptiny}
-红灯\textcolor{red}{停}，
-绿灯\textcolor{green}{行}。
+It \textcolor{red}{stops}
+and \textcolor{green}{starts}.
 \end{exampletwouptiny}
 \vskip 1ex
-\item 详阅 \url{http://www.math.umbc.edu/~rouben/beamer/quickstart-Z-H-25.html}
-中其他颜色 \& 自定义颜色。
+\item 详见 \url{http://www.math.umbc.edu/~rouben/beamer/quickstart-Z-H-25.html}
+以了解更多颜色 \& 自定义颜色。
 \end{itemize}
 \end{frame}
 
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
-\begin{frame}[fragile]{\insertsection: 图象}
+\begin{frame}[fragile]{\insertsection: 图像}
 \begin{itemize}
-\item 用 \bftt{graphicx} 宏包的 \cmdbs{includegraphics} 命令。
-\item \bftt{beamer} 中的 \bftt{figure} 情境自动居中。
+\item 使用 \bftt{graphicx} 宏包的 \cmdbs{includegraphics} 命令。
+\item 在 \bftt{beamer} 中，\bftt{figure} 环境默认居中。
 \vskip 2ex
 \begin{exampletwouptiny}
 \begin{figure}
@@ -351,29 +350,29 @@
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
-\begin{frame}[fragile]{\insertsection：制表}
+\begin{frame}[fragile]{\insertsection: 表格}
 \begin{itemize}
-\item \LaTeX{} 制表，习惯了其实很方便。
-\item 用 \bftt{tabularx} 宏包的 \bftt{tabular}表格情境。 
-\item 花括号里是各栏对齐方式——\textbf{l}eft左对齐, \textbf{r}ight右对齐, \textbf{r}ight右对齐.
+\item \LaTeX{} 中的表格需要一段时间才能习惯。
+\item 使用 \bftt{tabularx} 宏包的 \bftt{tabular} 环境。
+\item 参数指定各列对齐方式——\textbf{l}eft（左）、\textbf{r}ight（右）、\textbf{r}ight（右）。
 \begin{exampletwouptiny}
 \begin{tabular}{lrr}
-物品   & 数量 & 单价 \$ \\
-冬瓜   & 1   & 199.99  \\
-南瓜   & 2   & 399.99  \\
-西瓜   & 3   & 19.99   \\
+Item   & Qty & Unit \$ \\
+Widget & 1   & 199.99  \\
+Gadget & 2   & 399.99  \\
+Cable  & 3   & 19.99   \\
 \end{tabular}
 \end{exampletwouptiny}
-\item 这部分也能设置纵向分割线; \cmdbs{hline} 生成横向分割线。
+\item 它还能指定竖线；用 \cmdbs{hline} 生成横线。
 \begin{exampletwouptiny}
 \begin{tabular}{|l|r|r|} \hline
-物品   & 数量 & 单价 \$ \\\hline
-冬瓜   & 1   & 199.99  \\
-南瓜   & 2   & 399.99  \\
-西瓜   & 3   & 19.99   \\\hline
+Item   & Qty & Unit \$ \\\hline
+Widget & 1   & 199.99  \\
+Gadget & 2   & 399.99  \\
+Cable  & 3   & 19.99   \\\hline
 \end{tabular}
 \end{exampletwouptiny}
-\item 用and符号 \keystrokebftt{\&} 分栏，双反斜线 \keystrokebftt{\bs}\keystrokebftt{\bs} 换行 (和第一部分 \bftt{align*} 情境中格式一样).
+\item 用与号 \keystrokebftt{\&} 分隔各列，用双反斜线 \keystrokebftt{\bs}\keystrokebftt{\bs} 开始新的一行。
 \end{itemize}
 \end{frame}
 
@@ -382,18 +381,18 @@
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 \begin{frame}[fragile]{\insertsection: 区块}
 \begin{itemize}
-\item \bftt{block} 情境可创建带标题的区块。
+\item \bftt{block} 环境生成带标题的方框。
 \begin{exampletwouptiny}
-\begin{block}{趣闻}
-这里有概要
+\begin{block}{Interesting Fact}
+This is important.
 \end{block}
 
-\begin{alertblock}{悚闻}
-标题党的概要
+\begin{alertblock}{Cautionary Tale}
+This is really important!
 \end{alertblock}
 \end{exampletwouptiny}
 
-\item 区块具体格式取决于主题\ldots
+\item 它们的具体外观取决于主题\ldots
 \end{itemize}
 \end{frame}
 
@@ -403,8 +402,9 @@
 \begin{frame}[fragile]
 \frametitle{\insertsection: 主题}
 \begin{itemize}
-\item 用主题整体调整外观
-\item 这里收集了各种主题\url{http://deic.uab.es/~iblanes/beamer_gallery/index_by_theme.html}。
+\item 用主题自定义演示文稿的外观。
+\item 参见 \url{http://deic.uab.es/~iblanes/beamer_gallery/index_by_theme.html}
+以获取大量主题。
 \end{itemize}
 \begin{minipage}{0.55\linewidth}
 \inputminted[fontsize=\scriptsize,frame=single,resetmargins]{latex}%
@@ -421,17 +421,17 @@
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 \begin{frame}[fragile]{\insertsection: 动画}
 \begin{itemize}
-\item 一个\bftt{frame} 可能对应好几张幻灯片
-\item 只有\cmdbs{pause} 之上部分会显示。
+\item 一个幻灯片页可以生成多张幻灯片。
+\item 用 \cmdbs{pause} 命令只显示幻灯片的一部分。
 \vskip 2ex
 \begin{exampletwouptinynoframe}
 \begin{itemize}
-\item 有没有感觉到
-\pause \item 悬念？
+\item Can you feel the 
+\pause \item anticipation?
 \end{itemize}
 \end{exampletwouptinynoframe}
 \vskip 2ex
-\item \bftt{beamer}还有很多动画效果；参见 \cmdbs{only}, \cmdbs{alt}, 和 \cmdbs{uncover} 等命令。
+\item 在 \bftt{beamer} 中还有许多更巧妙的动画制作方法；另见 \cmdbs{only}、\cmdbs{alt} 和 \cmdbs{uncover} 命令。
 \end{itemize}
 \end{frame}
 
@@ -440,24 +440,24 @@
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 \begin{frame}[fragile]{\insertsection: 练习}
 
-英文版练习取自 Peter Norvig 的葛底斯堡演讲幻灯片；中文版是由尚书·牧野改编。试试自己用\bftt{beamer}做这个幻灯片！\footnote{\url{http://norvig.com/Gettysburg}}
+用 \bftt{beamer} 重现 Peter Norvig 出色的 ``Gettysburg Powerpoint Presentation''（葛底斯堡 PowerPoint 演示文稿）。\footnote{\url{http://norvig.com/Gettysburg}}
 
 \begin{enumerate}
-\item 在 \wllogo{} 中打开练习源码:
+\item 在 \wllogo{} 中打开此练习：
 \begin{center}
 \fbox{\href{\wlnewdoc{beamer-exercise.tex}}{%
-点此在 \wllogo{}中打开文档}}
+点击在 \wllogo{} 中打开此练习}}
 \end{center}
 \vskip 2ex
-\item 你可以在幻灯中使用这幅图；经 files 菜单可上传至\wllogo{}。
+\item 把这张图片下载到你的电脑，然后通过 files 菜单上传到 \wllogo{}。
 \begin{center}
-\fbox{\href{\fileuri/Spline-1.png?dl=1}{点此下载}}
+\fbox{\href{\fileuri/gettysburg_graph.png?dl=1}{点击下载图片}}
 \end{center}
 \vskip 2ex
-\item 添加 \LaTeX{} 命令至以下效果：
+\item 在文本中添加 \LaTeX{} 命令，使其看起来像这样：
 \begin{center}
 \fbox{\href{\fileuri/beamer-exercise-solution.pdf}{%
-点此打开示例}}
+点击打开示范文档}}
 \end{center}
 \end{enumerate}
 \end{frame}
@@ -465,25 +465,24 @@
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
-\section{\small{用} \protect\tikzname 绘图}
+\section{用 \protect\tikzname 绘图}
 
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 \begin{frame}[fragile]{\insertsection}
 \begin{itemize}
-\item \tikzname{} 是 \LaTeX 中的一个绘图宏包。
-\item 它借 \LaTeX{} 语法实现强大的绘图功能。几行代码就能画出相当复杂的图形。
+\item \tikzname{} 是一个用 \LaTeX 绘图的宏包。
+\item 它在 \LaTeX{} 中定义了一种强大的绘图语言。短短几行程序就能画出令人惊讶的复杂图形。
 \begin{figure}
 \href{http://www.texample.net/tikz/examples/rotated-triangle/}{%
   \includegraphics[width=0.35\textwidth]{rotated-triangle}}
 \end{figure}
-\item 我们从简单图形开始。在这里画条线
-\tikzname:
+\item 我们从简单的东西开始。要在 \tikzname{} 中画一条线：
 \vskip 1ex
 \begin{exampletwouptiny}
 \begin{tikzpicture}
-\draw (0,0) -- (1,1); % 一条线
+\draw (0,0) -- (1,1); % a line
 \end{tikzpicture}
 \end{exampletwouptiny}
 \end{itemize}
@@ -494,7 +493,7 @@
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 \begin{frame}[fragile]{\insertsection: 坐标}
 \begin{itemize}
-\item 坐标默认以厘米为单位
+\item 默认坐标以厘米为单位，方向也与通常一致：
 \begin{figure}
 \begin{tikzpicture}[scale=0.5]
 \draw[help lines] (0,0) grid (3,3);
@@ -504,7 +503,7 @@
 \node[above left] at (0,3) {$(0,3)$};
 \end{tikzpicture}
 \end{figure}
-\item 有时你也需要画格，比如 \tikzname :
+\item 使用 \tikzname{} 时，画网格很有帮助：
 \vskip 1ex
 \begin{exampletwouptiny}
 \begin{tikzpicture}
@@ -517,10 +516,10 @@
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
-\begin{frame}[fragile]{\insertsection: 线和箭头}
+\begin{frame}[fragile]{\insertsection: 线条}
 \begin{itemize}
-\item \cmdbs{draw} 命令的参数控制线型和箭头。
-\item 用\emph{英文分号}\keystrokebftt{;} 结束每个 \cmdbs{draw} 命令
+\item 箭头和线型通过 \cmdbs{draw} 命令的选项指定。
+\item 每个 draw 命令以 \keystrokebftt{;} 分号结尾。
 \vskip 1ex
 \begin{exampletwouptiny}
 \begin{tikzpicture}
@@ -536,20 +535,20 @@
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
-\begin{frame}[fragile]{\insertsection: 折线}
+\begin{frame}[fragile]{\insertsection: 路径}
 \begin{itemize}
-\item 你可以用几个点组合线段，形成一条折线
-\item 只有整组线段头尾才有箭头
+\item 你可以指定多个点来组成一条路径。
+\item 箭头只会出现在路径的两端。
 \vskip 1ex
 \begin{exampletwouptiny}
 \begin{tikzpicture}
 \draw[help lines] (0,0) grid (3,3);
-% 坐标轴：
+% axes:
 \draw[<->, thick] (0,3)--(0,0)--(3,0);
-% 斜放时称diamond，亦指一般菱形:
+% diamond:
 \draw (1.5,0.5) -- (2.5,1.5) -- 
       (1.5,2.5) -- (0.5,1.5) --
-      cycle; % 表示折线结束
+      cycle; % close the path
 \end{tikzpicture}
 \end{exampletwouptiny}
 \end{itemize}
@@ -560,12 +559,12 @@
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 \begin{frame}[fragile]{\insertsection: 颜色}
 \begin{itemize}
-\item \cmdbs{draw} 命令的参数也控制颜色。
+\item 颜色也通过 \cmdbs{draw} 的选项指定。
 \vskip 1ex
 \begin{exampletwouptiny}
 \begin{tikzpicture}
 \draw[help lines] (0,0) grid (3,3);
-% 坐标轴：
+% axes
 \draw[<->, thick, red]
   (0,3)--(0,0)--(3,0); 
 % diamond
@@ -581,9 +580,9 @@
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
-\begin{frame}[fragile]{\insertsection: Shapes}
+\begin{frame}[fragile]{\insertsection: 形状}
 \begin{itemize}
-\item \tikzname{} 也内置了简单图形的命令。
+\item \tikzname{} 内置了简单图形的命令。
 \vskip 1ex
 \begin{exampletwouptiny}
 \begin{tikzpicture}
@@ -600,8 +599,8 @@
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 \begin{frame}[fragile]{\insertsection: 节点 \& 标签}
 \begin{itemize}
-\item 用 \bftt{node} 在 \tikzname{} 图纸上作注（含数学式）。
-\item 比如说坐标可放在 \bftt{node} 中。
+\item 用节点在 \tikzname{} 图形中放置文本（和数学）。
+\item 你也可以把节点用作坐标——这对画示意图很有用。
 \vskip 1ex
 \begin{exampletwouptiny}
 \begin{tikzpicture}
@@ -621,13 +620,13 @@
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 \begin{frame}[fragile]{\insertsection: 函数}
 \begin{itemize}
-\item 你甚至可以绘制简单函数
+\item 你甚至可以绘制一些简单函数。
 \vskip 1ex
 \begin{exampletwouptiny}
 \begin{tikzpicture}[scale=0.5]
-% y 轴：
+% y axis
 \draw[<->, thick] (0,2) -- (0,-2);
-% x 轴：
+% x axis
 \draw[ ->, thick] (0,0) -- (7, 0); 
 % curves
 \draw[cyan,domain=0:2*pi]
@@ -644,7 +643,7 @@
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 \begin{frame}[fragile]{\insertsection: 例子}
 \begin{itemize}
-\item 参见 \fbox{\href{http://texample.net/tikz/}{\TeX{}ample.net}} 中 \tikzname{} 示例:
+\item 参见 \fbox{\href{http://texample.net/tikz/}{\TeX{}ample.net}}，其中有许多 \tikzname{} 示例：
 \end{itemize}
 \begin{figure}
 \href{http://texample.net/tikz/examples/escher-brick-penrose-triangle/}{%
@@ -660,7 +659,7 @@
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 \begin{frame}[fragile]{\insertsection: 练习}
-用 \tikzname 达到该效果:\footnote{基于 \url{http://xkcd.com/1022}}
+用 \tikzname 画出这个：\footnote{基于 \url{http://xkcd.com/1022}}
 \begin{figure}
 \input{tikz-exercise-solution}
 \end{figure}
@@ -669,28 +668,28 @@
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
-\section{\small{用} \protect\bftt{todonotes} \small{添加}备忘}
+\section{用 \protect\bftt{todonotes} 做笔记}
 
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 \begin{frame}[fragile]{\insertsection}
 \begin{itemize}
-\item \bftt{todonotes} 宏包的 \cmdbs{todo} 命令方便团队内部添加备忘。
+\item \bftt{todonotes} 宏包的 \cmdbs{todo} 命令非常适合给自己和合作者留备忘。
 \begin{exampletwouptiny}
-\todo{添加结果}
-\todo[color=blue!20]{修复函数}
+\todo{add results}
+\todo[color=blue!20]{fix method}
 \end{exampletwouptiny}
 \vskip 2ex
-\item 技巧：用 \cmdbs{newcommand} 自定义命令
+\item 专业提示：用 \cmdbs{newcommand} 定义自己的命令
 \begin{minted}[fontsize=\scriptsize,frame=single]{latex}
 \newcommand{\alice}[1]{\todo[color=green!40]{#1}}
 \newcommand{\bob}[1]{\todo[color=purple!40]{#1}}
 \end{minted}
-使代码简洁：
+这可以省去大量输入：
 \begin{exampletwouptiny}
-\alice{添加结果}
-\bob{修复函数}
+\alice{add results}
+\bob{fix method}
 \end{exampletwouptiny}
 \end{itemize}
 \end{frame}
@@ -702,8 +701,8 @@
 \begin{columns}
   \begin{column}{0.4\textwidth}
     \begin{itemize}
-    \item \bftt{beamer} 仅支持正文内标记；一般文档都支持页边空白作批注。
-    \item 还有一个很好用的 \cmdbs{listoftodos} 命令：
+    \item beamer 只支持行内备忘，但普通文档支持页边备忘。
+    \item 还有一个很好用的 \cmdbs{listoftodos} 命令。
     \end{itemize}
   \end{column}
   \begin{column}{0.6\textwidth}
@@ -715,15 +714,15 @@
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
-\section{用 \protect\bftt{spreadtab} 做数据表}
+\section{用 \protect\bftt{spreadtab} 做电子表格}
 
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 \begin{frame}[fragile]{\insertsection}
 \begin{itemize}
-\item \LaTeX{} 已经能取代Word和PowerPoint了。那Excel呢？
-\item 作业：去CTAN看看 \fbox{\href{http://www.ctan.org/pkg/spreadtab}{\bftt{spreadtab} 宏包}}！
+\item 既然你已经看到 \LaTeX{} 可以取代 Word 和 PowerPoint，那么 Excel 呢？
+\item 作业：试试 \fbox{\href{http://www.ctan.org/pkg/spreadtab}{\bftt{spreadtab} 宏包}}！
 \end{itemize}
 \end{frame}
 
